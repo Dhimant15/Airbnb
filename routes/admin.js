@@ -4,7 +4,7 @@ const Listing = require("../models/listing");
 const Booking = require("../models/booking");
 
 const { isAdmin } = require("../middleware/isAdmin");
-const User = require("../models/User");
+const User = require("../models/user");
 
 router.get("/dashboard", isAdmin, async (req, res) => {
   const users = await User.find({});
