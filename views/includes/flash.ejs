@@ -1,0 +1,27 @@
+<% if(success.length > 0) { %>
+  <div class="alert alert-success alert-dismissible fade show flash-msg">
+    <%= success %>
+  </div>
+<% } %>
+
+<% if(error.length > 0) { %>
+  <div class="alert alert-danger alert-dismissible fade show flash-msg">
+    <%= error %>
+  </div>
+<% } %>
+
+<style>
+.flash-msg {
+  position: fixed;
+  top: 70px;
+  right: 20px;
+  z-index: 9999;
+  min-width: 250px;
+}
+</style>
+
+<script>
+  setTimeout(() => {
+    document.querySelectorAll(".flash-msg").forEach(el => el.remove());
+  }, 2000);
+</script>

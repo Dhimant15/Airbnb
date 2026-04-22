@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Listings</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #f4f6f9;
+    }
+
+    .sidebar {
+      height: 100vh;
+      background: #111827;
+      color: white;
+      padding: 20px;
+      position: fixed;
+      width: 220px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #cbd5e1;
+      padding: 10px;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: #374151;
+      color: white;
+    }
+
+    .main {
+      margin-left: 240px;
+      padding: 20px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08),
+                  0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .table thead {
+      background: #111827;
+      color: white;
+    }
+
+    .table tbody tr:hover {
+      background: #f1f5f9;
+    }
+
+    .listing-img {
+      width: 60px;
+      height: 45px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h3>Admin</h3>
+
+  <a href="/listings"><i class="bi bi-house"></i> Home</a>
+  <a href="/admin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+  <a href="/admin/users"><i class="bi bi-people"></i> Users</a>
+  <a href="/admin/listings"><i class="bi bi-house"></i> Listings</a>
+  <a href="/admin/bookings"><i class="bi bi-calendar-check"></i> Bookings</a>
+  <a href="/logout"><i class="bi bi-box-arrow-right"></i> Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Listings Management</h2>
+    <h5>Welcome, <%= currentUser.username %> 👋</h5>
+  </div>
+
+  <!-- LISTINGS TABLE -->
+  <div class="card p-4">
+
+    <div class="d-flex justify-content-between mb-3">
+      <h5>All Listings</h5>
+      <input type="text" class="form-control w-25" placeholder="Search listing...">
+    </div>
+
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Price</th>
+          <th>Location</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <% listings.forEach((listing, index) => { %>
+          <tr>
+            <td><%= index + 1 %></td>
+
+            <td>
+              <% if (listing.image && listing.image.url) { %>
+                <img src="<%= listing.image.url %>" class="listing-img">
+              <% } else { %>
+                No Image
+              <% } %>
+            </td>
+
+            <td><%= listing.title %></td>
+            <td>₹ <%= listing.price %></td>
+            <td><%= listing.location %></td>
+
+            <td>
+              <!-- DELETE -->
+              <form id="delete-listing-<%= listing._id %>" 
+                    action="/admin/listings/<%= listing._id %>?_method=DELETE" 
+                    method="POST" style="display:inline;">
+                    
+                <button type="button" 
+                  class="btn btn-danger btn-sm"
+                  onclick="confirmDelete('<%= listing._id %>')">
+                  Delete
+                </button>
+              </form>
+            </td>
+
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+  </div>
+
+</div>
+
+<!-- SweetAlert -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+function confirmDelete(id) {
+  Swal.fire({
+    title: "Delete Listing?",
+    text: "This listing will be permanently removed!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#e3342f",
+    cancelButtonColor: "#6c757d",
+    confirmButtonText: "Yes, delete",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      document.getElementById("delete-listing-" + id).submit();
+    }
+  });
+}
+</script>
+
+</body>
+</html>

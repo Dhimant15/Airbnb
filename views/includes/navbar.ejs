@@ -1,0 +1,79 @@
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+  integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<nav class="custom-navbar">
+
+  <!-- LEFT SIDE -->
+  <div class="nav-left d-flex align-items-center">
+    <img src="/images/logo3.jpeg" class="logo-img">
+    <!-- <span class="ms-2 fw-bold">BookMyStay</span> -->
+  </div>
+
+
+          <div class="search-wrapper">
+            <form action="/listings/search" method="GET" class="search-bar">
+
+              <input type="text" name="location" placeholder="Search city or country" class="search-input">
+
+              <div class="divider"></div>
+
+              <input type="number" name="price" placeholder="Enter Price" class="search-input">
+
+              <button class="search-btn">Search</button>
+
+            </form>
+          </div>
+
+
+          <!-- RIGHT SIDE -->
+          <div class="nav-right">
+            <a href="/"><i class="fa-regular fa-house" style="font-size: 25px;"></i></a>
+
+            <% if (currentUser) { %>
+              <!-- ✅ Sirf login hone pe show hoga -->
+              <a href="/profile" class="profile-icon">
+                <i class="fa-regular fa-circle-user"></i>
+              </a>
+
+              <a href="/logout">Logout</a>
+
+              <% } else { %>
+                <!-- ❌ Logout hone pe ye dikhega -->
+                <a href="/signup">Signup</a>
+                <a href="/login">Login</a>
+                <% } %>
+
+                  <% if (currentUser) { %>
+                    <a href="/listings/new" class="add-btn">Add Listing</a>
+                    <% } %>
+          </div>
+
+</nav>
+
+<% if (error && error.length> 0) { %>
+  <div class="alert alert-danger text-center shadow-sm" style="max-width:500px; margin:10px auto;">
+    <%= error[0] %>
+  </div>
+  <% } %>
+
+    <% if (success && success.length> 0) { %>
+      <div class="alert alert-success text-center shadow-sm" style="max-width:500px; margin:10px auto;">
+        <%= success[0] %>
+      </div>
+      <% } %>
+
+        <script>
+          setTimeout(() => {
+            const alerts = document.querySelectorAll(".alert");
+            alerts.forEach(alert => {
+              alert.style.transition = "opacity 0.5s";
+              alert.style.opacity = "0";
+
+              setTimeout(() => {
+                alert.remove();
+              }, 500);
+            });
+          }, 3000);
+        </script>
